@@ -28,12 +28,13 @@
       <article class="project job" id="lightship">
         <h3>Lightship, Senior Software Test Engineer</h3>
         <p class="meta">South San Francisco, CA &middot; Jul 2026 &ndash; Nov 2026</p>
-        <p class="blurb">Electric RV company; the trailer's embedded control systems.</p>
+        <p class="blurb">Electric RV (travel trailer) startup; data from the trailer's embedded control systems.</p>
         <ul>
-          <li>Built the team's internal test platform on AWS from scratch, giving one view of how each component performed, filterable by component, tester and run type (nightly, ad hoc, release), with failed tests linked to Jira. Built with Claude and checked against requirements.</li>
-          <li>Designed the SQL database on AWS RDS: tables, primary and foreign keys, and the joins and filters that link automated and manual tests.</li>
-          <li>Traced a light-dimming fault to a noisy circuit, informing a planned hardware change. Built the test framework and evaluation method; 21 tests with simulated PWM inputs showed a curved response where the firmware expected a linear one.</li>
-          <li>Exposed a false-stop bug by simulating electrical noise on a 250 ms filter.</li>
+          <li>Turned an internal test platform's requirements into its AWS RDS database, linking manual and automated test records with primary and foreign keys, and built the platform and its dashboards with Claude Code. Engineers filter every result by user, run type (release, nightly or ad hoc) and pass/fail instead of digging through logs.</li>
+          <li>Found a curved, not linear, dimming response across 21 hardware tests, where a 25% brightness setting produced 50% output, and traced it to circuit noise.</li>
+          <li>Communicated the gap between expected and actual voltage to the electrical engineer with matplotlib graphs, giving quantified evidence for a planned hardware change.</li>
+          <li>Quantified flicker and electrical noise in the light controller's output in Python, measuring how often, how long and how consistently it broke a &plusmn;5-point band.</li>
+          <li>Uncovered a false-stop bug by validating a 250 ms noise-smoothing filter with synthetic signal data.</li>
         </ul>
       </article>
 
@@ -42,9 +43,10 @@
         <p class="meta">Palo Alto, CA &middot; Mar 2025 &ndash; Apr 2026</p>
         <p class="blurb">Monetization team; Ads experiments, metrics and end-to-end Ads flows.</p>
         <ul>
-          <li>Supported Ads A/B experiments by tracking each feature rollout in Looker and prioritizing what to automate first, so automated tests were in place as soon as results supported a wider rollout or full release.</li>
-          <li>Root-caused a click-through-rate drop on new Ads to a change that stopped swipe-ups from billing; the fix shipped.</li>
-          <li>Built a metric validation tool that turns a JSON or Protobuf payload into a color-coded pass/fail chart, later used in the click-through-rate investigation.</li>
+          <li>Identified the best-performing Ads variants by analyzing click-through rate across A/B experiment treatments in Looker, working with data science, Ads analytics and PMs on rollouts.</li>
+          <li>Cut manual validation time by 70% with a mobile-friendly tool that checked JSON and Protobuf event payloads and showed color-coded pass/fail results.</li>
+          <li>Root-caused a sharp click-through-rate drop on new Ads to a change that stopped swipe-ups from billing, by segmenting by app version and pinpointing the change with an automated bisect; the fix shipped.</li>
+          <li>Monitored click-through rate across app versions, treating any significant drop as a bug that blocked release.</li>
         </ul>
       </article>
 
@@ -53,9 +55,11 @@
         <p class="meta">San Jose, CA &middot; May 2024 &ndash; Mar 2025</p>
         <p class="blurb">Intelligent Creations team; performance and capacity of AI services.</p>
         <ul>
-          <li>Built the backend of a Django platform that let engineers, data scientists and PMs run performance tests on demand and read success rate, throughput and resource use in one view, so the team could serve more users without wasting GPUs. MariaDB tracked each parent job and MongoDB each load-test task, for sync and async runs.</li>
-          <li>Sized how many users each deployment of a GPU-backed AI service could support by load-testing it and tracking GPU, CPU and memory against queries per second.</li>
-          <li>Helped set a 60% GPU-utilization standard and DAU-based capacity sizing with data analytics.</li>
+          <li>Wrote all queries for an internal performance-reporting platform and built its Django backend, with MariaDB for run summaries and MongoDB for per-request records.</li>
+          <li>Replaced document reports with one view of success rate, throughput, resource usage and query time, so engineers, data scientists and PMs could see GPU usage and service performance in one place.</li>
+          <li>Co-defined a 60% GPU-utilization standard and reallocated GPUs across AI services, sizing capacity from daily active users (DAU).</li>
+          <li>Measured each AI service's sustainable queries per second with load-level grid searches; a 10-minute run passed only with 99%+ successful responses and 60%+ GPU, CPU and memory use.</li>
+          <li>Analyzed failures over time in GPU load tests to tell clustered overuse failures from random noise.</li>
         </ul>
       </article>
 
@@ -64,9 +68,11 @@
         <p class="meta">Mountain View, CA &middot; Oct 2022 &ndash; Jan 2024</p>
         <p class="blurb">Swarm, an IoT satellite company acquired by SpaceX; Swarm's IoT modems and satellites.</p>
         <ul>
-          <li>Automated SQL commands on the AWS-hosted MySQL backend and queried user modem data through the API to check satellite messaging end to end.</li>
-          <li>Simulated message capacity with satellites fully loaded, message latency and GNSS spoofing.</li>
+          <li>Built a Python simulation of 100+ satellites showing a proposed firmware schedule (transmission offsets every 1.1 seconds instead of 15-second slots) would drain message queues 11x faster.</li>
+          <li>Validated the change on a hardware-in-the-loop setup, where staggered offsets let test satellites all transmit instead of waiting for the next beacon.</li>
+          <li>Reconciled every message and command record across the device-to-satellite-to-cloud flow by querying an API backed by an AWS cloud database.</li>
         </ul>
+        <figure class="figure"><svg viewBox="0 0 600 92" role="img" aria-label="Simulated time to drain satellite message queues: 15-second slots took 11 times as long as 1.1-second offsets"><title>Simulated time to drain message queues</title><text class="lbl" x="140" y="30.0" text-anchor="end">15-second slots</text><rect class="bar" x="150" y="12" width="380.0" height="28" rx="3"/><text class="val" x="538.0" y="30.0">11x</text><text class="lbl" x="140" y="70.0" text-anchor="end">1.1-second offsets</text><rect class="bar-hi" x="150" y="52" width="34.5" height="28" rx="3"/><text class="val" x="192.5" y="70.0">1x</text><line class="ax" x1="150" x2="150" y1="0" y2="92"/></svg><figcaption>Simulated time to drain message queues across 100+ satellites, relative to the proposed schedule. Shorter is better.</figcaption></figure>
       </article>
     </section>
     <p class="back"><a href="index.html">&larr; Back to Home</a></p>
