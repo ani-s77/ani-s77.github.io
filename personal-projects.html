@@ -27,6 +27,17 @@
       <h2>Personal Projects</h2>
       <p>Self-directed projects outside of work and school.</p>
 
+      <article class="project" id="sleeper-hits">
+        <h3>Spotify-Billboard Sleeper Hit Analysis <span class="status">In progress</span></h3>
+        <p class="meta">Personal project</p>
+        <p>Built a reproducible Python and DuckDB pipeline that combines 53,000+ Spotify weekly chart observations with 356,000+ Billboard Hot 100 records into an analysis-ready dataset of 1,897 matched recordings, to find sleeper hits: songs that charted on Spotify for weeks before reaching Billboard.</p>
+        <p>Designed recording-level matching that reconciles alternate artist credits, featured artists, multiple Spotify URIs, covers and same-title songs, and validated the 403 ambiguous matches by hand.</p>
+        <figure class="figure"><svg viewBox="0 0 600 132" role="img" aria-label="Outcome of 403 hand-reviewed Spotify-Billboard matches: 357 accepted, 41 kept as separate recordings, 5 rejected"><title>Outcome of 403 hand-reviewed matches</title><text class="lbl" x="140" y="30.0" text-anchor="end">Accepted</text><rect class="bar-hi" x="150" y="12" width="380.0" height="28" rx="3"/><text class="val" x="538.0" y="30.0">357</text><text class="lbl" x="140" y="70.0" text-anchor="end">Kept separate</text><rect class="bar" x="150" y="52" width="43.6" height="28" rx="3"/><text class="val" x="201.6" y="70.0">41</text><text class="lbl" x="140" y="110.0" text-anchor="end">Rejected</text><rect class="bar" x="150" y="92" width="5.3" height="28" rx="3"/><text class="val" x="163.3" y="110.0">5</text><line class="ax" x1="150" x2="150" y1="0" y2="132"/></svg><figcaption>403 ambiguous Spotify-Billboard matches, each reviewed by hand. Covers and unrelated same-title songs are never merged.</figcaption></figure>
+        <p>Defined sustained success as 4+ Billboard Top 40 weeks within a rolling 12-week window, which 505 recordings (26.6%) meet. Tightened a seasonality rule that flagged songs with a single December chart week, so a track now needs appearances across at least two holiday seasons (31 qualify), and separated catalog resurgences such as Mr. Brightside from sleeper hits. Provisional sleeper-hit candidates: 18 with a 60-day delay threshold, 10 with 90 days.</p>
+        <p>The SQL uses CTEs, conditional aggregation, date arithmetic, joins and views, with data-quality and uniqueness checks, and aligns Spotify's Thursday chart dates with Billboard's Saturday dates.</p>
+        <p class="tools">Tools: SQL (DuckDB), Python, Spotify API</p>
+      </article>
+
       <article class="project" id="hypothetical-pl">
         <h3>Hypothetical PL</h3>
         <p class="meta">Personal project &middot; Apr 2019 &ndash; Mar 2020</p>
